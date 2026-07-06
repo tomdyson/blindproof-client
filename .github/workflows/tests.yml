@@ -1,0 +1,22 @@
+name: tests
+
+# Runs the client test suite against every published snapshot, so the
+# code in this mirror is visibly the code that was tested.
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run client tests
+        run: uv run --with pytest --with watchdog --with cryptography --with argon2-cffi --with "python-docx==1.2.0" pytest tests/ -v
